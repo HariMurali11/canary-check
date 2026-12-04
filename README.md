@@ -52,3 +52,7 @@ Johari et al., "Always Valid Inference". Google Cloud, [Introducing Kayenta](htt
 ## License
 
 MIT
+
+## Magnitude-Aware Always-Valid Inference (`v0.2`)
+
+- **`MSPRTTest` (`canary.msprt`)**: Implements the Mixture Sequential Probability Ratio Test (Johari et al.) using Welford's online variance and a Gaussian mixture prior. Unlike `SequentialSignTest`, `MSPRTTest` uses the actual magnitude of paired latency shifts, improving statistical power on smaller regressions while preserving the always-valid false-alarm guarantee ($\le \alpha$).
