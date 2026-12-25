@@ -25,8 +25,11 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
     try:
-        reports = analyze(read(a.baseline), read(a.canary), set(a.higher_is_better),
-                          a.alpha, a.tolerance)
+        baseline, new = read(a.baseline), read(a.canary)
+        unknown = set(a.higher_is_better) - set(baseline)
+        if unknown:
+            raise ValueError(f"unknown metric in --higher-is-better: {', '.join(sorted(unknown))}")
+        reports = analyze(baseline, new, set(a.higher_is_better), a.alpha, a.tolerance)
     except (OSError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

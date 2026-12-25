@@ -13,6 +13,8 @@ class MSPRTTest:
     min_samples: int = 20
 
     def __post_init__(self) -> None:
+        if self.min_samples < 20:
+            raise ValueError("min_samples must be at least 20: the variance is estimated")
         self.n: int = 0
         self._mean: float = 0.0
         self._m2: float = 0.0
@@ -35,7 +37,7 @@ class MSPRTTest:
     @property
     def likelihood_ratio(self) -> float:
         if self.n < self.min_samples or self._mean <= 0.0:
-            return 1.0
+            return self._max_lambda  # keep earlier evidence; an alarm is never withdrawn
         v = self.variance
         tau2 = self.tau ** 2
         denom = v + self.n * tau2

@@ -22,3 +22,13 @@ def test_msprt_holds_on_identical_distribution() -> None:
         canary = float(rng.normal(1.0, 0.1))
         test.update(base, canary)
     assert not test.should_alarm
+
+
+def test_msprt_alarm_is_not_withdrawn() -> None:
+    test = MSPRTTest()
+    for i in range(30):
+        test.update(0.0, 0.1 + 0.001 * (i % 3))
+    assert test.should_alarm
+    for _ in range(100):
+        test.update(0.0, -0.2)
+    assert test.should_alarm

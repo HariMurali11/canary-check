@@ -55,4 +55,4 @@ MIT
 
 ## Magnitude-Aware Always-Valid Inference (`v0.2`)
 
-- **`MSPRTTest` (`canary.msprt`)**: Implements the Mixture Sequential Probability Ratio Test (Johari et al.) using Welford's online variance and a Gaussian mixture prior. Unlike `SequentialSignTest`, `MSPRTTest` uses the actual magnitude of paired latency shifts, improving statistical power on smaller regressions while preserving the always-valid false-alarm guarantee ($\le \alpha$).
+- **`MSPRTTest` (`canary.msprt`)**: Implements the Mixture Sequential Probability Ratio Test (Johari et al.) using Welford's online variance and a Gaussian mixture prior. Unlike `SequentialSignTest`, `MSPRTTest` uses the actual magnitude of paired latency shifts, which may detect smaller regressions sooner (not yet benchmarked). Because the variance is estimated from the data, the false-alarm bound of $\alpha$ is approximate, not guaranteed.
